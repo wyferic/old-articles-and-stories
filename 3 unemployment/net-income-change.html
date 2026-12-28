@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Line Chart with Colored Areas Below Lines</title>
+  <!-- Include Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <canvas id="myChart" width="600" height="400"></canvas>
+
+  <script>
+    // I lost my uoft login info after I graduated, 
+    // but the long story short is that I compared data from Statista about
+    // Google, Microsoft, Amazon, and Meta against each other
+
+    // https://www-statista-com.myaccess.library.utoronto.ca/statistics/277229/facebooks-annual-revenue-and-net-income/
+    // https://www-statista-com.myaccess.library.utoronto.ca/statistics/267808/net-income-of-microsoft-since-2002/
+    // https://www-statista-com.myaccess.library.utoronto.ca/statistics/266288/annual-et-income-of-amazoncom/
+    // https://www-statista-com.myaccess.library.utoronto.ca/statistics/513049/alphabet-annual-global-income/
+    const labels = [2019, 2020, 2021, 2022];
+    
+    const data1 = [11.74, 17.26, 88.81, -21.12]
+    const data2 = [-16.4, 57.67, 35.08, -41.07]
+    const data3 = [15.04, 84.08, 56.41, -108.16]
+    const data4 = [136.81, 12.84, 38.37, 18.72]
+    
+    // Create the chart
+    var ctx = document.getElementById('myChart'); //.getContext('2d');
+    var myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Alphabet',
+          data: data1,
+          borderColor: 'red',
+          backgroundColor: 'rgba(255, 99, 132, 0.2)', // Red area below line
+          fill: 'origin', // Fill from the origin (line) to the bottom
+          pointRadius: 0, // Hide points
+        }, {
+          label: 'Meta',
+          data: data2,
+          borderColor: 'blue',
+          backgroundColor: 'rgba(54, 162, 235, 0.1)', // Blue area below line
+          fill: 'origin', // Fill from the origin (line) to the bottom
+          pointRadius: 0, // Hide points
+        },
+        {
+          label: 'Amazon',
+          data: data3,
+          borderColor: 'orange',
+          backgroundColor: 'rgba(255, 153, 0, 0.1)', // Blue area below line
+          fill: 'origin', // Fill from the origin (line) to the bottom
+          pointRadius: 0, // Hide points
+        },
+        {
+          label: 'Microsoft',
+          data: data4,
+          borderColor: 'green',
+          backgroundColor: 'rgba(0, 253, 0, 0.1)', // Blue area below line
+          fill: 'origin', // Fill from the origin (line) to the bottom
+          pointRadius: 0, // Hide points
+        }]
+      },
+      options: {
+        responsive: false, // Disable responsiveness
+        maintainAspectRatio: false, // Do not maintain aspect ratio
+        scales: {
+          y: {
+            beginAtZero: false,
+            ticks: {
+              callback: function(value) {
+                  return value.toString() + '%'; // Add % symbol to the end of the value
+              }
+            },
+            
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'Relative Change in Net Income (2019-2022)',
+            font: {
+              size: 18
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
