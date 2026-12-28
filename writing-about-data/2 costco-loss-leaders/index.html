@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Line Chart with Colored Areas Below Lines</title>
+  <!-- Include Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <canvas id="myChart" width="800" height="600"></canvas>
+
+  <script>
+    // y-axis
+    // To calculate the prices adjusted for inflation, 
+    // I applied the equations from
+    // https://www.bankofcanada.ca/rates/related/inflation-calculator/
+    // on the CPI data from
+    // https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913- 
+    const data1 = [4.99, 5.13, 5.21, 5.33, 5.47, 5.66, 5.84, 6.01, 7.49, 6.22, 6.32, 6.52, 6.65, 6.75, 6.86, 6.87, 6.95, 7.1, 7.28, 7.41, 7.5, 7.85, 8.48, 8.83, 9.11];
+    
+    // x-axis
+    const labels = [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+    
+    // y-axis
+    // I was told that the price was constantly 4.99 USD
+    // https://www.newspapers.com/article/arizona-daily-star-costco-chicken-499/150048189/
+    // I then tried to find all the times Costco changed their rotisserie price. 
+    // This ws the only price change I found:
+    // https://thehustle.co/the-economics-of-costco-rotisserie-chicken 
+    // Before you accuse me of mooching off their chart, 
+    // Their chart does not account for the adjusted price after inflation when the price spike happened. 
+    // My chart did.
+    const data2 = [4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 5.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99, 4.99]
+
+    // Create the chart
+    var ctx = document.getElementById('myChart'); //.getContext('2d');
+    var myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Inflation adjusted price',
+          data: data1,
+          borderColor: 'red',
+          backgroundColor: 'rgba(255, 99, 132, 0.2)', // Red area below line
+          fill: 'origin', // Fill from the origin (line) to the bottom
+          pointRadius: 0, // Hide points
+        }, {
+          label: 'Costco rotisserie price',
+          data: data2,
+          borderColor: 'blue',
+          backgroundColor: 'rgba(54, 162, 235, 0.2)', // Blue area below line
+          fill: 'origin', // Fill from the origin (line) to the bottom
+          pointRadius: 0, // Hide points
+        }]
+      },
+      options: {
+        responsive: false, // Disable responsiveness
+        maintainAspectRatio: false, // Do not maintain aspect ratio
+        scales: {
+          y: {
+            beginAtZero: false,
+            ticks: {
+              maxTicksLimit: 80
+            },
+            suggestedMin: 4.5,
+            grid: {
+              display: false
+            },
+            title: {
+                display: true,
+                text: '$ (USD)' // Set your y-axis label here
+            }
+          },
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+                autoSkip: false,
+                maxRotation: 90,
+                minRotation: 90
+            }
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'Price of Costco Rotisserie Adjusted for Inflation (2000 - 2024)',
+            font: {
+              size: 18
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
