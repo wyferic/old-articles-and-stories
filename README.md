@@ -1,6 +1,6 @@
 # Old Articles
 
-A collection of articles I wrote during university. 
+A collection of ~~human slop~~ articles I wrote during university. 
 
 Fair warning: some have aged better than others.
 
